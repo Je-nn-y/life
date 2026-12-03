@@ -21,7 +21,8 @@
     --shadow-sm:0 4px 14px rgba(20,51,38,.06);
     --c-poop:#5FB98C;
     --c-hair:#4FA3E0;
-    --c-bath:#1FB6A8;
+    --c-sport:#E88B4A;
+    --c-bath:#1FB6A8; /* 旧洗澡记录兼容显示 */
     --c-period:#EF7E9B;
     --c-dental:#7E97E0;
     --c-mind:#9B7FD8;
@@ -645,7 +646,7 @@
     <div class="sheet-mask" id="mask" onclick="closeSheet()"></div>
     <div class="sheet" id="sheet">
       <div class="grab"></div>
-      <h3><span class="bdg" id="sheetBadge">🛁</span><span id="sheetTitle">洗澡</span></h3>
+      <h3><span class="bdg" id="sheetBadge">🚽</span><span id="sheetTitle">拉屎</span></h3>
 
       <div class="field">
         <label>记录事件</label>
@@ -822,7 +823,7 @@
   const DEFAULT_EVENTS=[
     {key:'poop',   name:'拉屎',  icon:'🚽', color:'var(--c-poop)',     hex:'#5FB98C'},
     {key:'hair',   name:'洗头',  icon:'🧴', color:'var(--c-hair)',     hex:'#4FA3E0'},
-    {key:'bath',   name:'洗澡',  icon:'🛁', color:'var(--c-bath)',     hex:'#1FB6A8'},
+    {key:'sport',  name:'运动',  icon:'🏃', color:'var(--c-sport)',    hex:'#E88B4A'},
     {key:'period', name:'经期',  icon:'🌸', color:'var(--c-period)',   hex:'#EF7E9B'},
     {key:'dental', name:'牙科',  icon:'🦷', color:'var(--c-dental)',   hex:'#7E97E0'},
     {key:'mind',   name:'心理科',icon:'🧠', color:'var(--c-mind)',      hex:'#9B7FD8'},
@@ -908,7 +909,8 @@
   applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light');
 
   /* ========== 工具函数 ========== */
-  const ev=k=>EVENTS.find(e=>e.key===k);
+  const OLD_EVENTS={bath:{key:'bath',name:'洗澡（旧）',icon:'🛁',color:'var(--c-bath)',hex:'#1FB6A8'}};
+  const ev=k=>EVENTS.find(e=>e.key===k)||OLD_EVENTS[k]||null;
   const isToday=ts=>{const d=new Date(ts),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();};
   const isThisMonth=ts=>{const d=new Date(ts),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth();};
   const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
