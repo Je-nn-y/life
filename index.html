@@ -312,10 +312,6 @@
   .img-lightbox{position:fixed;inset:0;background:rgba(8,14,11,.92);display:none;align-items:center;justify-content:center;z-index:80;padding:24px;}
   .img-lightbox.open{display:flex;}
   .img-lightbox img{max-width:100%;max-height:94%;border-radius:0;object-fit:contain;}
-  .site-id{margin:12px 0 2px;padding:11px 14px;border-radius:13px;font-size:13px;line-height:1.55;font-weight:600;background:var(--accent-soft);color:var(--accent-deep);border:1.5px solid var(--accent-soft);}
-  .site-id.warn{background:#FFF6E8;color:#8A5A16;border-color:#F3DDB4;}
-  [data-theme="dark"] .site-id.warn{background:#3A3226;color:#E8C88A;border-color:#6B5A38;}
-  .site-id b{font-weight:800;}
   .img-lightbox .lb-close{position:absolute;top:18px;right:20px;color:#fff;font-size:30px;cursor:pointer;}
   .img-lightbox .lb-tip{position:absolute;top:20px;left:20px;color:rgba(255,255,255,.82);font-size:13px;line-height:1.5;}
 
@@ -351,16 +347,12 @@
         <div class="page-head">
           <div class="date" id="todayDate">—</div>
           <h2 id="todayQuote">—</h2>
-          <div class="sub">随手记一笔，慢慢就看清自己的节奏 🌿</div>
           <button class="theme-toggle" id="homeThemeBtn" onclick="toggleTheme()" aria-label="切换日间/暗夜">🌙</button>
         </div>
 
-        <div class="site-id" id="siteId"></div>
-
-        <div class="section-title">快速记录</div>
         <div class="grid" id="eventGrid"></div>
 
-        <div class="section-title">今日记录 <span style="font-weight:400;text-transform:none;font-size:13px;color:var(--ink-faint)">（点击可编辑）</span></div>
+        <div class="section-title">今日记录</div>
         <div class="feed" id="todayFeed"></div>
 
         <div style="height:90px"></div>
@@ -382,7 +374,6 @@
         <div class="page-head">
           <div class="date">统计 · 对比</div>
           <h2>频次与趋势</h2>
-          <div class="sub">横向看分布，纵向看变化</div>
         </div>
 
         <div class="chart-card">
@@ -483,7 +474,6 @@
     <section class="screen" id="s-me">
       <div class="scroll">
         <div class="page-head">
-          <div class="date">个人中心</div>
           <h2 id="meGreeting">你好 👋</h2>
         </div>
 
@@ -513,14 +503,6 @@
           </div>
         </div>
 
-        <div class="backup-tip">⚠️ 记录都存在你手机本地。建议偶尔点「导出备份」复制保存到微信 / 备忘录——云端网址长期不访问可能失效，有这份备份就万无一失。</div>
-        <div class="section-title">云同步</div>
-        <div class="settings-list">
-          <div class="setting-item" onclick="openGhModal()">
-            <span>🔄 GitHub 同步</span>
-            <span class="arrow" id="ghState">未配置 ›</span>
-          </div>
-        </div>
         <div class="section-title">数据与设置</div>
         <div class="settings-list">
           <div class="setting-item" id="themeItem" onclick="toggleTheme()">
@@ -735,18 +717,14 @@
     <div class="modal-sheet" id="expSheet" style="max-height:92%">
       <div class="grab"></div>
       <h3>导出备份</h3>
-      <p class="modal-hint">你手机里的壳不允许下载 / 分享文件（会闪退），所以这里统一用「复制文本」——最稳。复制后粘到微信「文件传输助手」或手机备忘录保存，以后换网址 / 换手机再粘回来导入就行。</p>
+      <p class="modal-hint">复制后粘到微信或备忘录保存，换手机 / 换网址时粘回来导入。</p>
 
       <div class="exp-block">
-        <div class="exp-block-title">① 记录备份 <span class="exp-badge">短 · 先存这个</span></div>
-        <p class="modal-mini">所有记录的时间、状态、心情、备注（不含照片）。压缩后通常只有几 KB，一定能复制成功。</p>
         <button class="save" onclick="copyBackup(false)">📋 复制记录备份</button>
         <div class="exp-size" id="expSize1"></div>
       </div>
 
       <div class="exp-block">
-        <div class="exp-block-title">② 连照片一起</div>
-        <p class="modal-mini">照片也一并带上。备份时照片会再压小一档（不影响 App 里看的原图），尽量缩短长度；仍可能很长，会自动分成几段，你一段段复制、全部粘进备忘录即可。照片越多段数越多，这是文字备份的代价。</p>
         <button class="save ghost" onclick="copyBackup(true)">📋 复制含照片备份</button>
         <div class="exp-size" id="expSize2"></div>
       </div>
@@ -756,9 +734,7 @@
         <div id="chunkBtns"></div>
       </div>
 
-      <div class="divider"></div>
-      <p class="modal-mini">内容预览（万一自动复制没成功，可长按下面这框手动全选复制）：</p>
-      <textarea class="modal-text" id="exportText" readonly placeholder="点上面的按钮后，内容会显示在这里"></textarea>
+      <textarea class="modal-text" id="exportText" readonly style="position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0"></textarea>
       <button class="save ghost" onclick="closeExport()" style="margin-top:10px">关闭</button>
     </div>
 
@@ -767,43 +743,10 @@
     <div class="modal-sheet" id="impSheet" style="max-height:86%">
       <div class="grab"></div>
       <h3>导入备份</h3>
-      <p class="modal-hint">把之前复制的备份文本整段粘到下面（分段的就依次全部粘进来，顺序要对），点「导入」即可。会按记录自动合并，不丢已有数据。</p>
+      <p class="modal-hint">粘贴备份文本，点导入。自动合并，不丢已有记录。</p>
       <textarea class="modal-text" id="importText" placeholder="把导出的备份文本粘贴到这里…"></textarea>
       <button class="save" onclick="doImportFromText()">导入</button>
       <button class="save ghost" onclick="closeImport()" style="margin-top:10px">关闭</button>
-    </div>
-
-    <!-- ============ MODAL: GitHub 同步 ============ -->
-    <div class="modal-mask" id="ghMask" onclick="closeGhModal()"></div>
-    <div class="modal-sheet" id="ghSheet" style="max-height:90%">
-      <div class="grab"></div>
-      <h3>GitHub 同步</h3>
-      <p class="modal-hint">把记录（含照片）备份到你自己的 GitHub 仓库，换手机 / 换网址一键恢复。只发网络请求，不碰文件，所以一个木函里不会闪退。</p>
-      <div class="gh-row">
-        <label class="gh-label">GitHub 用户名 <span class="req">*</span></label>
-        <input type="text" class="name-input" id="ghUser" placeholder="你的 GitHub 登录名" autocapitalize="off" autocorrect="off" spellcheck="false" />
-      </div>
-      <div class="gh-row">
-        <label class="gh-label">仓库名 <span class="req">*</span></label>
-        <input type="text" class="name-input" id="ghRepo" placeholder="例如 health-backup" autocapitalize="off" autocorrect="off" spellcheck="false" />
-        <p class="gh-note">先在 GitHub 建一个仓库（建议<b>私有</b>），名字填这里。仓库我会在里面建 <code>healthlog-backup/</code> 目录存放备份。</p>
-      </div>
-      <div class="gh-row">
-        <label class="gh-label">分支</label>
-        <input type="text" class="name-input" id="ghBranch" placeholder="main" autocapitalize="off" autocorrect="off" spellcheck="false" />
-        <p class="gh-note">默认 main，按你仓库实际分支填（如 master）。</p>
-      </div>
-      <div class="gh-row">
-        <label class="gh-label">私人令牌 Token <span class="req">*</span></label>
-        <input type="password" class="name-input" id="ghToken" placeholder="ghp_… 或 github_pat_…" autocapitalize="off" autocorrect="off" spellcheck="false" />
-        <p class="gh-note">在 GitHub → Settings → Developer settings → Personal access tokens 新建，勾 <b>repo</b> 权限即可。<a onclick="ghOpenTokenHelp()">怎么建？</a><br/>令牌只存在你手机本地，不上传给别人；建议只用这一个备份仓库，别给太宽的权限。</p>
-      </div>
-      <div class="gh-actions">
-        <button class="save" onclick="ghBackup()">💾 备份</button>
-        <button class="save ghost" onclick="ghRestore()">📥 恢复</button>
-      </div>
-      <div class="gh-status" id="ghStatus">填好上面四项，点「备份」即可。照片多时会自动拆成几个文件上传。</div>
-      <button class="save ghost" onclick="closeGhModal()" style="margin-top:14px">关闭</button>
     </div>
 
     <div class="toast" id="toast">已记录 ✓</div>
@@ -1131,7 +1074,7 @@
     const c=document.getElementById('insightList');c.innerHTML='';
     const records=state.records;
     if(records.length===0){
-      c.innerHTML='<div class="insight"><div class="ic">🌱</div><div><div class="ttl">还没有记录</div><div class="txt">从今天开始记一笔吧，真实的数据会慢慢呈现你的生活规律。</div></div></div>';
+      c.innerHTML='<div class="insight"><div class="ic">🌱</div><div><div class="ttl">还没有记录</div><div class="txt">记一笔，就能看到这里的变化。</div></div></div>';
       return;
     }
     /* 最常记录事件 */
@@ -1184,7 +1127,7 @@
     const c=document.getElementById('suggestionList');c.innerHTML='';
     const records=state.records;
     if(records.length===0){
-      c.innerHTML='<div class="insight"><div class="ic">💡</div><div><div class="ttl">从今天开始</div><div class="txt">点击首页的任意事件卡片，记下第一笔吧。</div></div></div>';
+      c.innerHTML='<div class="insight"><div class="ic">💡</div><div><div class="ttl">从今天开始</div><div class="txt">点首页的事件卡片记第一笔。</div></div></div>';
       return;
     }
     /* 找最少记录的事件 */
@@ -1526,22 +1469,7 @@
   }
 
   /* ========== 全量渲染 ========== */
-  function renderSiteId(){
-    const el=document.getElementById('siteId');if(!el)return;
-    const host=location.hostname||'';
-    const good=host.indexOf('05e9cc827d2b4f5b893cc9b7b94932b9')>=0;
-    const n=state.records.length;
-    const tail=host?host.split('.')[0]:'本地文件';
-    if(good){
-      el.className='site-id';
-      el.innerHTML=`✅ <b>有数据的版本</b>（本机 ${n} 条记录）<br>存图：点开记录里的图片 → 底部「💾 保存这张图片」<br><span style="font-weight:400;opacity:.8">网址开头：${tail}…</span>`;
-    }else{
-      el.className='site-id warn';
-      el.innerHTML=`⚠️ <b>另一个网址</b>（本机 ${n} 条记录，可能不是你要找的那批数据）<br>网址开头：${host||'本地文件'}<br><span style="font-weight:400">要存旧图片，请用 05e9cc 开头那个网址</span>`;
-    }
-  }
   function renderAll(){
-    renderSiteId();
     renderTodayHead();
     renderGrid();renderFeed();renderManage();renderProfile();renderAllFeed();renderRecentFeed();
     renderSummaryHead();renderMonthBreakdown();renderInsights();renderSuggestions();
