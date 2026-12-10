@@ -83,27 +83,28 @@
   .scroll{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 14px) 20px 100px;-webkit-overflow-scrolling:touch;}
   .scroll::-webkit-scrollbar{width:0;}
 
-  .page-head{padding:6px 4px 16px;}
-  .page-head .date{font-size:13px;color:var(--ink-soft);font-weight:600;letter-spacing:1px;}
-  .page-head h2{font-size:25px;margin:6px 0 0;font-weight:700;letter-spacing:.5px;line-height:1.3;}
+  .page-head{padding:8px 4px 20px;}
+  .page-head .date{font-size:14px;color:var(--ink-soft);font-weight:600;letter-spacing:1px;}
+  .page-head h2{font-size:23px;margin:8px 0 0;font-weight:700;letter-spacing:.5px;line-height:1.4;}
   .page-head .sub{margin-top:6px;color:var(--ink-soft);font-size:13.5px;}
-  #s-today .page-head{position:relative;}
-  #s-today .theme-toggle{position:absolute;top:2px;right:2px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;box-shadow:var(--shadow-sm);}
+  #s-today .scroll{padding-top:calc(env(safe-area-inset-top) + 28px);}
+  #s-today .page-head{position:relative;padding-bottom:24px;}
+  #s-today .theme-toggle{position:absolute;top:4px;right:2px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;box-shadow:var(--shadow-sm);}
   .row-between{display:flex;align-items:center;justify-content:space-between;}
 
   .section-title{font-size:13px;font-weight:700;color:var(--ink-soft);letter-spacing:1.2px;margin:22px 4px 12px;text-transform:uppercase;}
 
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   .ecard{
-    background:var(--card);border-radius:20px;padding:15px 15px 14px;
+    background:var(--card);border-radius:20px;padding:16px;min-height:116px;
     box-shadow:var(--shadow-sm);border:1px solid var(--line);
-    display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:transform .12s ease;
+    display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .12s ease;
   }
   .ecard:active{transform:scale(.97);}
   .ecard .top{display:flex;align-items:center;justify-content:space-between;}
-  .ecard .badge{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;}
-  .ecard .plus{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;}
-  .ecard .name{font-size:16px;font-weight:700;}
+  .ecard .badge{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;}
+  .ecard .plus{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .ecard .name{font-size:16px;font-weight:700;line-height:1.3;}
   .ecard .chev{font-size:13px;color:var(--ink-faint);}
 
   .feed{display:flex;flex-direction:column;gap:10px;}
@@ -126,6 +127,10 @@
   .stat{background:var(--card);border-radius:16px;padding:14px 12px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--line);}
   .stat .num{font-size:23px;font-weight:800;color:var(--accent-deep);}
   .stat .lbl{font-size:11.5px;color:var(--ink-soft);margin-top:4px;}
+  .stats.slim{display:flex;gap:16px;margin-top:2px;}
+  .stats.slim .stat{background:transparent;border:0;box-shadow:none;padding:0;flex:0 0 auto;display:flex;align-items:baseline;gap:4px;text-align:left;}
+  .stats.slim .num{font-size:16px;}
+  .stats.slim .lbl{font-size:12px;margin-top:0;}
 
   .chart-card{background:var(--card);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow-sm);border:1px solid var(--line);margin-top:6px;}
   .seg{display:flex;background:#EAF0EB;border-radius:12px;padding:4px;gap:4px;}
@@ -156,6 +161,8 @@
   .insight .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto;}
   .insight .ttl{font-size:14.5px;font-weight:700;}
   .insight .txt{font-size:14px;color:var(--ink-soft);margin-top:4px;line-height:1.5;}
+  .insight-line{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px 15px;margin-bottom:8px;box-shadow:var(--shadow-sm);border:1px solid var(--line);font-size:14.5px;font-weight:600;line-height:1.4;}
+  .insight-line .ic{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent-deep);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
 
   .breakdown-item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px 15px;margin-bottom:8px;box-shadow:var(--shadow-sm);border:1px solid var(--line);}
   .bd-dot{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;}
@@ -373,13 +380,13 @@
     <section class="screen" id="s-stats">
       <div class="scroll">
         <div class="page-head">
-          <div class="date">统计 · 对比</div>
-          <h2>频次与趋势</h2>
+          <div class="date">近期的记录</div>
+          <h2>统计</h2>
         </div>
 
         <div class="chart-card">
           <div class="row-between">
-            <b style="font-size:15px">横向对比</b>
+            <b style="font-size:15px">各类次数</b>
             <div class="seg" style="width:190px">
               <button class="on" data-mode="month">本月</button>
               <button data-mode="days30">近30天</button>
@@ -394,7 +401,7 @@
 
         <div class="chart-card">
           <div class="row-between">
-            <b style="font-size:15px">纵向趋势</b>
+            <b style="font-size:15px">每天变化</b>
             <span style="font-size:12.5px;color:var(--ink-soft)" id="lineLabel">近30天 · 全部</span>
           </div>
           <div class="evt-chips" id="lineEvtChips"></div>
@@ -405,8 +412,8 @@
           </div>
           <div class="stats" style="margin-top:14px">
             <div class="stat"><div class="num" id="statMonth">0</div><div class="lbl">本月次数</div></div>
-            <div class="stat"><div class="num" id="statStreak2">0</div><div class="lbl">连续天数</div></div>
-            <div class="stat"><div class="num" id="statWeek">0</div><div class="lbl">本周记录</div></div>
+            <div class="stat"><div class="num" id="statWeek">0</div><div class="lbl">本周次数</div></div>
+            <div class="stat"><div class="num" id="statStreak2">0</div><div class="lbl">记录天数</div></div>
           </div>
         </div>
 
@@ -432,7 +439,7 @@
 
         <div class="stats">
           <div class="stat"><div class="num" id="sumTotal">0</div><div class="lbl">总记录</div></div>
-          <div class="stat"><div class="num" id="sumStreak">0</div><div class="lbl">最长连击</div></div>
+          <div class="stat"><div class="num" id="sumStreak">0</div><div class="lbl">连续天数</div></div>
           <div class="stat"><div class="num" id="sumTop">—</div><div class="lbl">最常记录</div></div>
         </div>
 
@@ -451,14 +458,11 @@
           <div class="cal-day-detail" id="calDayDetail"></div>
         </div>
 
-        <div class="section-title">本月记录分布</div>
+        <div class="section-title">本月分布</div>
         <div id="monthBreakdown"></div>
 
-        <div class="section-title">规律洞察</div>
+        <div class="section-title">规律</div>
         <div id="insightList"></div>
-
-        <div class="section-title">小建议</div>
-        <div id="suggestionList"></div>
 
         <div style="height:104px"></div>
       </div>
@@ -475,21 +479,22 @@
     <section class="screen" id="s-me">
       <div class="scroll">
         <div class="page-head">
-          <h2 id="meGreeting">你好</h2>
+          <div class="date">个人与数据</div>
+          <h2 id="meGreeting">我的</h2>
         </div>
 
         <div class="profile-card">
           <div class="avatar-big" id="avatarBig" onclick="openAvatarModal()"></div>
           <div class="profile-info">
             <div class="profile-name" id="profileName" onclick="openNameModal()">小满 <span class="edit-hint" data-ico="edit"></span></div>
-            <div class="profile-sub" id="profileSub">记录生活 · 第 1 天</div>
+            <div class="profile-sub" id="profileSub">第 1 天</div>
           </div>
         </div>
 
-        <div class="stats" style="margin-top:14px">
-          <div class="stat"><div class="num" id="meTotal">0</div><div class="lbl">总记录</div></div>
-          <div class="stat"><div class="num" id="meStreak">0</div><div class="lbl">连续天数</div></div>
-          <div class="stat"><div class="num" id="meMonth">0</div><div class="lbl">本月记录</div></div>
+        <div class="stats slim">
+          <div class="stat"><span class="num" id="meTotal">0</span><span class="lbl">条记录</span></div>
+          <div class="stat"><span class="num" id="meStreak">0</span><span class="lbl">天连续</span></div>
+          <div class="stat"><span class="num" id="meMonth">0</span><span class="lbl">条本月</span></div>
         </div>
 
         <div class="section-title">记录</div>
@@ -504,12 +509,16 @@
           </div>
         </div>
 
-        <div class="section-title">数据与设置</div>
+        <div class="section-title">外观</div>
         <div class="settings-list">
           <div class="setting-item" id="themeItem" onclick="toggleTheme()">
             <span><span class="si" data-ico="moon"></span> 暗夜模式</span>
             <span class="switch" id="themeSwitch"><span class="knob"></span></span>
           </div>
+        </div>
+
+        <div class="section-title">备份与数据</div>
+        <div class="settings-list">
           <div class="setting-item" onclick="exportData()">
             <span><span class="si" data-ico="upload"></span> 导出备份</span>
             <span class="arrow">›</span>
@@ -1051,7 +1060,7 @@
     grid.innerHTML='';
     EVENTS.forEach(e=>{
       const d=document.createElement('div');d.className='ecard';d.onclick=()=>openSheet(e.key);
-      d.innerHTML=`<div class="top"><div class="badge" style="background:${e.hex}22;color:${e.hex}">${ico(e.icon,22)}</div><div class="plus">+</div></div>
+      d.innerHTML=`<div class="top"><div class="badge" style="background:${e.hex}22;color:${e.hex}">${ico(e.icon,24)}</div><div class="plus">+</div></div>
         <div><div class="name">${e.name}</div></div>`;
       grid.appendChild(d);
     });
@@ -1094,8 +1103,8 @@
   function renderProfile(){
     setAvatarEl(document.getElementById('avatarBig'),profile.avatar);
     document.getElementById('profileName').innerHTML=`${profile.name} <span class="edit-hint">${ico('edit',14)}</span>`;
-    document.getElementById('profileSub').textContent=`记录生活 · 第 ${Math.max(1,streak())} 天`;
-    document.getElementById('meGreeting').textContent=`你好，${profile.name}`;
+    document.getElementById('profileSub').textContent=`第 ${Math.max(1,streak())} 天`;
+    document.getElementById('meGreeting').textContent='我的';
     document.getElementById('meTotal').textContent=state.records.length;
     document.getElementById('meStreak').textContent=streak();
     document.getElementById('meMonth').textContent=state.records.filter(isThisMonth).length;
@@ -1132,14 +1141,9 @@
   /* ========== 渲染：总结头部+统计 ========== */
   function renderSummaryHead(){
     const n=state.records.length;
-    let title;
-    if(n===0) title='开始记录你的生活吧';
-    else if(n<10) title='慢慢来，每一条都算数';
-    else if(n<30) title='这个月，你在好好照顾自己';
-    else title='这个月，你很照顾自己';
-    document.getElementById('sumTitle').textContent=title;
-    document.getElementById('sumDate').textContent=monthStr()+' · 月度总结';
-    document.getElementById('sumSub').textContent=n?`已累积 ${n} 条生活记录`:'记录生活，从今天开始累积';
+    document.getElementById('sumTitle').textContent='这个月';
+    document.getElementById('sumDate').textContent=monthStr();
+    document.getElementById('sumSub').textContent=n?`共 ${n} 条记录`:'还没有记录';
 
     document.getElementById('sumTotal').textContent=n;
     document.getElementById('sumStreak').textContent=streak();
@@ -1147,8 +1151,8 @@
     EVENTS.forEach(e=>{const c=monthCount(e.key);if(c>topC){topC=c;topK=e.key;}});
     document.getElementById('sumTop').textContent=topC>0?ev(topK).name:'—';
     document.getElementById('statMonth').textContent=state.records.filter(isThisMonth).length;
-    document.getElementById('statStreak2').textContent=streak();
     document.getElementById('statWeek').textContent=weekCount();
+    document.getElementById('statStreak2').textContent=new Set(state.records.map(r=>{const d=new Date(r.ts);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();})).size;
   }
 
   /* ========== 渲染：月度分布 ========== */
@@ -1168,75 +1172,32 @@
     });
   }
 
-  /* ========== 渲染：规律洞察（真实数据） ========== */
+  /* ========== 渲染：规律（一行一句） ========== */
   function renderInsights(){
     const c=document.getElementById('insightList');c.innerHTML='';
+    const line=(icon,text)=>`<div class="insight-line"><div class="ic">${icon}</div><div>${text}</div></div>`;
     const records=state.records;
-    if(records.length===0){
-      c.innerHTML='<div class="insight"><div class="ic">'+ico('sprout',22)+'</div><div><div class="ttl">还没有记录</div><div class="txt">记一笔，就能看到这里的变化。</div></div></div>';
-      return;
-    }
-    /* 最常记录事件 */
+    if(records.length===0){c.innerHTML=line(ico('sprout',20),'还没有记录');return;}
     const ec={};records.forEach(r=>{ec[r.eventKey]=(ec[r.eventKey]||0)+1;});
     const se=Object.entries(ec).sort((a,b)=>b[1]-a[1]);
-    const te=ev(se[0][0]);const tc=se[0][1];
-    c.innerHTML+=`<div class="insight"><div class="ic" style="background:${te.hex}22;color:${te.hex}">${ico(te.icon,20)}</div>
-      <div><div class="ttl">最常记录：${te.name}</div><div class="txt">你已经记录了 ${tc} 次${te.name}，是生活中出现最多的场景。</div></div></div>`;
-    /* 连续天数 */
-    const s=streak();
-    c.innerHTML+=`<div class="insight"><div class="ic">${ico('calendar',22)}</div>
-      <div><div class="ttl">已记录 ${s} 天</div><div class="txt">从第一次记录到现在，这是你留下记录的天数。</div></div></div>`;
-    /* 心情分布 */
+    const te=ev(se[0][0]);
+    let html=line(`<span style="color:${te.hex}">${ico(te.icon,20)}</span>`,`最常记录 · ${te.name} ${se[0][1]} 次`);
+    html+=line(ico('calendar',20),`已记录 · ${streak()} 天`);
     const mc={};records.forEach(r=>{if(r.mood)mc[r.mood]=(mc[r.mood]||0)+1;});
     const sm=Object.entries(mc).sort((a,b)=>b[1]-a[1]);
-    if(sm.length>0){
-      const tm=sm[0][0];const tp=Math.round(sm[0][1]/records.length*100);
-      c.innerHTML+=`<div class="insight"><div class="ic">${moodFace(tm,22)}</div>
-        <div><div class="ttl">心情最多：${tp}%</div><div class="txt">在 ${records.length} 条记录中，最常出现的心情。</div></div></div>`;
-    }
-    /* 最近一次记录 */
+    if(sm.length)html+=line(moodFace(sm[0][0],20),`心情最多 · ${Math.round(sm[0][1]/records.length*100)}%`);
     const last=records.reduce((a,b)=>a.ts>b.ts?a:b);
-    const lt=`最近一次记录在 ${daysAgoStr(last.ts)} ${last.timeLabel}`;
-    const dd=Math.floor((Date.now()-last.ts)/86400000);
-    c.innerHTML+=`<div class="insight"><div class="ic">${ico('note',22)}</div>
-      <div><div class="ttl">${lt}</div><div class="txt">${dd>3?'距离上次记录已经 '+dd+' 天，记录都好好保存在这里。':'记录都安全地保存在本地。'}</div></div></div>`;
-    /* 经期规律洞察 */
+    html+=line(ico('note',20),`最近记录 · ${daysAgoStr(last.ts)} ${last.timeLabel}`);
     const pi=getPeriodCycleInfo();
     if(pi){
-      let pTxt;
+      let txt;
       if(pi.cycleLen){
-        pTxt=`上次周期 ${pi.cycleLen} 天，当前周期第 ${pi.cycleDay} 天。`;
-        if(pi.nextPredict.daysToNext>0){
-          pTxt+=`预计 ${pi.nextPredict.daysToNext} 天后来下次经期。`;
-        }else if(pi.nextPredict.daysToNext===0){
-          pTxt+=`今天可能是经期开始日，留意一下。`;
-        }else{
-          pTxt+=`已过预期 ${Math.abs(pi.nextPredict.daysToNext)} 天，注意身体状况。`;
-        }
-      }else{
-        pTxt=`这是你第一次记录经期，当前第 ${pi.cycleDay} 天。多记几次就能看到周期规律了。`;
-      }
-      c.innerHTML+=`<div class="insight"><div class="ic" style="background:#FDF0F4;color:#C2436A">${ico('flower',22)}</div>
-        <div><div class="ttl">经期追踪</div><div class="txt">${pTxt}</div></div></div>`;
+        const d=pi.nextPredict.daysToNext;
+        txt=`周期 ${pi.cycleLen} 天 · `+(d>0?`还有 ${d} 天`:d===0?'就是今天':`已过 ${-d} 天`);
+      }else txt=`第一次记录 · 第 ${pi.cycleDay} 天`;
+      html+=line('<span style="color:#C2436A">'+ico('flower',20)+'</span>',`经期 · ${txt}`);
     }
-  }
-
-  /* ========== 渲染：建议（真实数据） ========== */
-  function renderSuggestions(){
-    const c=document.getElementById('suggestionList');c.innerHTML='';
-    const records=state.records;
-    if(records.length===0){
-      c.innerHTML='<div class="insight"><div class="ic">'+ico('bulb',22)+'</div><div><div class="ttl">从今天开始</div><div class="txt">点首页的事件卡片记第一笔。</div></div></div>';
-      return;
-    }
-    /* 找最少记录的事件 */
-    const ec={};EVENTS.forEach(e=>{ec[e.key]=0;});records.forEach(r=>{ec[r.eventKey]++;});
-    const le=Object.entries(ec).sort((a,b)=>a[1]-b[1])[0];
-    const e=ev(le[0]);
-    if(le[1]===0){
-      c.innerHTML=`<div class="insight"><div class="ic" style="background:${e.hex}22;color:${e.hex}">${ico(e.icon,20)}</div>
-        <div><div class="ttl">记录最少：${e.name}</div><div class="txt">你目前还没有记录过${e.name}。</div></div></div>`;
-    }
+    c.innerHTML=html;
   }
 
   /* ========== 渲染：柱状图 ========== */
@@ -1575,7 +1536,7 @@
     fillStaticIcons();
     renderTodayHead();
     renderGrid();renderFeed();renderManage();renderProfile();renderAllFeed();renderRecentFeed();
-    renderSummaryHead();renderMonthBreakdown();renderInsights();renderSuggestions();
+    renderSummaryHead();renderMonthBreakdown();renderInsights();
     renderBars();renderLineEvtChips();renderLineChart();updateLineLabel();
     renderCalendar();
     if(detailKey)renderDetail();
