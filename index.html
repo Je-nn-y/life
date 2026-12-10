@@ -180,6 +180,7 @@
   .setting-item:last-child{border-bottom:0;}
   .setting-item:active{background:#F8FBF9;}
   .setting-item .arrow{color:var(--ink-faint);font-size:18px;}
+  .setting-item .si{display:inline-flex;vertical-align:-3px;margin-right:5px;color:var(--accent-deep);}
   .backup-tip{background:#FFF8E6;border:1px solid #F0D9A0;color:#8a6d3b;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;margin:14px 0;}
   .setting-item:active{background:var(--accent-soft);}
   .switch{width:46px;height:27px;border-radius:999px;background:#D5DED9;position:relative;flex:0 0 auto;transition:background .2s;}
@@ -347,7 +348,7 @@
         <div class="page-head">
           <div class="date" id="todayDate">—</div>
           <h2 id="todayQuote">—</h2>
-          <button class="theme-toggle" id="homeThemeBtn" onclick="toggleTheme()" aria-label="切换日间/暗夜">🌙</button>
+          <button class="theme-toggle" id="homeThemeBtn" onclick="toggleTheme()" aria-label="切换日间/暗夜"></button>
         </div>
 
         <div class="grid" id="eventGrid"></div>
@@ -361,10 +362,10 @@
       <button class="fab" onclick="openSheet()">+</button>
 
       <nav class="tabbar">
-        <button class="tab on" data-go="today"><span class="ti">🏠</span><span class="tl">今日</span></button>
-        <button class="tab" data-go="stats"><span class="ti">📊</span><span class="tl">统计</span></button>
-        <button class="tab" data-go="summary"><span class="ti">✨</span><span class="tl">总结</span></button>
-        <button class="tab" data-go="me"><span class="ti">👤</span><span class="tl">我的</span></button>
+        <button class="tab on" data-go="today"><span class="ti" data-ico="home"></span><span class="tl">今日</span></button>
+        <button class="tab" data-go="stats"><span class="ti" data-ico="chart"></span><span class="tl">统计</span></button>
+        <button class="tab" data-go="summary"><span class="ti" data-ico="sparkle"></span><span class="tl">总结</span></button>
+        <button class="tab" data-go="me"><span class="ti" data-ico="user"></span><span class="tl">我的</span></button>
       </nav>
     </section>
 
@@ -413,10 +414,10 @@
       </div>
 
       <nav class="tabbar">
-        <button class="tab" data-go="today"><span class="ti">🏠</span><span class="tl">今日</span></button>
-        <button class="tab on" data-go="stats"><span class="ti">📊</span><span class="tl">统计</span></button>
-        <button class="tab" data-go="summary"><span class="ti">✨</span><span class="tl">总结</span></button>
-        <button class="tab" data-go="me"><span class="ti">👤</span><span class="tl">我的</span></button>
+        <button class="tab" data-go="today"><span class="ti" data-ico="home"></span><span class="tl">今日</span></button>
+        <button class="tab on" data-go="stats"><span class="ti" data-ico="chart"></span><span class="tl">统计</span></button>
+        <button class="tab" data-go="summary"><span class="ti" data-ico="sparkle"></span><span class="tl">总结</span></button>
+        <button class="tab" data-go="me"><span class="ti" data-ico="user"></span><span class="tl">我的</span></button>
       </nav>
     </section>
 
@@ -463,10 +464,10 @@
       </div>
 
       <nav class="tabbar">
-        <button class="tab" data-go="today"><span class="ti">🏠</span><span class="tl">今日</span></button>
-        <button class="tab" data-go="stats"><span class="ti">📊</span><span class="tl">统计</span></button>
-        <button class="tab on" data-go="summary"><span class="ti">✨</span><span class="tl">总结</span></button>
-        <button class="tab" data-go="me"><span class="ti">👤</span><span class="tl">我的</span></button>
+        <button class="tab" data-go="today"><span class="ti" data-ico="home"></span><span class="tl">今日</span></button>
+        <button class="tab" data-go="stats"><span class="ti" data-ico="chart"></span><span class="tl">统计</span></button>
+        <button class="tab on" data-go="summary"><span class="ti" data-ico="sparkle"></span><span class="tl">总结</span></button>
+        <button class="tab" data-go="me"><span class="ti" data-ico="user"></span><span class="tl">我的</span></button>
       </nav>
     </section>
 
@@ -474,13 +475,13 @@
     <section class="screen" id="s-me">
       <div class="scroll">
         <div class="page-head">
-          <h2 id="meGreeting">你好 👋</h2>
+          <h2 id="meGreeting">你好</h2>
         </div>
 
         <div class="profile-card">
-          <div class="avatar-big" id="avatarBig" onclick="openAvatarModal()">🌿</div>
+          <div class="avatar-big" id="avatarBig" onclick="openAvatarModal()"></div>
           <div class="profile-info">
-            <div class="profile-name" id="profileName" onclick="openNameModal()">小满 <span class="edit-hint">✏️</span></div>
+            <div class="profile-name" id="profileName" onclick="openNameModal()">小满 <span class="edit-hint" data-ico="edit"></span></div>
             <div class="profile-sub" id="profileSub">记录生活 · 第 1 天</div>
           </div>
         </div>
@@ -494,11 +495,11 @@
         <div class="section-title">记录</div>
         <div class="settings-list">
           <div class="setting-item" onclick="openAllRecords()">
-            <span>📋 全部记录</span>
+            <span><span class="si" data-ico="list"></span> 全部记录</span>
             <span class="arrow">共 <span id="meAllCount3">0</span> 条 ›</span>
           </div>
           <div class="setting-item" onclick="openManage()">
-            <span>🗂️ 管理记录类型</span>
+            <span><span class="si" data-ico="folder"></span> 管理记录类型</span>
             <span class="arrow">›</span>
           </div>
         </div>
@@ -506,23 +507,23 @@
         <div class="section-title">数据与设置</div>
         <div class="settings-list">
           <div class="setting-item" id="themeItem" onclick="toggleTheme()">
-            <span>🌙 暗夜模式</span>
+            <span><span class="si" data-ico="moon"></span> 暗夜模式</span>
             <span class="switch" id="themeSwitch"><span class="knob"></span></span>
           </div>
           <div class="setting-item" onclick="exportData()">
-            <span>📤 导出备份</span>
+            <span><span class="si" data-ico="upload"></span> 导出备份</span>
             <span class="arrow">›</span>
           </div>
           <div class="setting-item" onclick="openImport()">
-            <span>📥 导入备份</span>
+            <span><span class="si" data-ico="download"></span> 导入备份</span>
             <span class="arrow">›</span>
           </div>
           <div class="setting-item" id="clearItem" onclick="clearAllData()">
-            <span>🗑️ 清空所有记录</span>
+            <span><span class="si" data-ico="trash"></span> 清空所有记录</span>
             <span class="arrow">›</span>
           </div>
           <div class="setting-item" onclick="showAbout()">
-            <span>ℹ️ 关于</span>
+            <span><span class="si" data-ico="info"></span> 关于</span>
             <span class="arrow">›</span>
           </div>
         </div>
@@ -532,10 +533,10 @@
       </div>
 
       <nav class="tabbar">
-        <button class="tab" data-go="today"><span class="ti">🏠</span><span class="tl">今日</span></button>
-        <button class="tab" data-go="stats"><span class="ti">📊</span><span class="tl">统计</span></button>
-        <button class="tab" data-go="summary"><span class="ti">✨</span><span class="tl">总结</span></button>
-        <button class="tab on" data-go="me"><span class="ti">👤</span><span class="tl">我的</span></button>
+        <button class="tab" data-go="today"><span class="ti" data-ico="home"></span><span class="tl">今日</span></button>
+        <button class="tab" data-go="stats"><span class="ti" data-ico="chart"></span><span class="tl">统计</span></button>
+        <button class="tab" data-go="summary"><span class="ti" data-ico="sparkle"></span><span class="tl">总结</span></button>
+        <button class="tab on" data-go="me"><span class="ti" data-ico="user"></span><span class="tl">我的</span></button>
       </nav>
     </section>
 
@@ -550,10 +551,10 @@
         <div style="height:90px"></div>
       </div>
       <nav class="tabbar">
-        <button class="tab" data-go="today"><span class="ti">🏠</span><span class="tl">今日</span></button>
-        <button class="tab" data-go="stats"><span class="ti">📊</span><span class="tl">统计</span></button>
-        <button class="tab" data-go="summary"><span class="ti">✨</span><span class="tl">总结</span></button>
-        <button class="tab" data-go="me"><span class="ti">👤</span><span class="tl">我的</span></button>
+        <button class="tab" data-go="today"><span class="ti" data-ico="home"></span><span class="tl">今日</span></button>
+        <button class="tab" data-go="stats"><span class="ti" data-ico="chart"></span><span class="tl">统计</span></button>
+        <button class="tab" data-go="summary"><span class="ti" data-ico="sparkle"></span><span class="tl">总结</span></button>
+        <button class="tab" data-go="me"><span class="ti" data-ico="user"></span><span class="tl">我的</span></button>
       </nav>
     </section>
 
@@ -566,17 +567,17 @@
         <div class="page-head">
           <div class="date">管理</div>
           <h2>记录类型</h2>
-          <div class="sub">点名称看详情，点 ✏️ 改名 / 改图标 / 删类型</div>
+          <div class="sub">点名称可改名 / 改图标 / 删类型</div>
         </div>
         <div class="add-event-btn" onclick="openAddEvent()">＋ 添加记录类型</div>
         <div class="feed" id="manageList"></div>
         <div style="height:90px"></div>
       </div>
       <nav class="tabbar">
-        <button class="tab" data-go="today"><span class="ti">🏠</span><span class="tl">今日</span></button>
-        <button class="tab" data-go="stats"><span class="ti">📊</span><span class="tl">统计</span></button>
-        <button class="tab" data-go="summary"><span class="ti">✨</span><span class="tl">总结</span></button>
-        <button class="tab" data-go="me"><span class="ti">👤</span><span class="tl">我的</span></button>
+        <button class="tab" data-go="today"><span class="ti" data-ico="home"></span><span class="tl">今日</span></button>
+        <button class="tab" data-go="stats"><span class="ti" data-ico="chart"></span><span class="tl">统计</span></button>
+        <button class="tab" data-go="summary"><span class="ti" data-ico="sparkle"></span><span class="tl">总结</span></button>
+        <button class="tab" data-go="me"><span class="ti" data-ico="user"></span><span class="tl">我的</span></button>
       </nav>
     </section>
 
@@ -588,7 +589,7 @@
         </div>
 
         <div class="detail-hero" id="detailHero">
-          <div class="dh-icon" id="detailIcon">🛁</div>
+          <div class="dh-icon" id="detailIcon"></div>
           <div>
             <div class="dh-name" id="detailName">事件</div>
             <div class="dh-sub" id="detailSub">—</div>
@@ -617,10 +618,10 @@
       </div>
 
       <nav class="tabbar">
-        <button class="tab" data-go="today"><span class="ti">🏠</span><span class="tl">今日</span></button>
-        <button class="tab" data-go="stats"><span class="ti">📊</span><span class="tl">统计</span></button>
-        <button class="tab" data-go="summary"><span class="ti">✨</span><span class="tl">总结</span></button>
-        <button class="tab" data-go="me"><span class="ti">👤</span><span class="tl">我的</span></button>
+        <button class="tab" data-go="today"><span class="ti" data-ico="home"></span><span class="tl">今日</span></button>
+        <button class="tab" data-go="stats"><span class="ti" data-ico="chart"></span><span class="tl">统计</span></button>
+        <button class="tab" data-go="summary"><span class="ti" data-ico="sparkle"></span><span class="tl">总结</span></button>
+        <button class="tab" data-go="me"><span class="ti" data-ico="user"></span><span class="tl">我的</span></button>
       </nav>
     </section>
 
@@ -628,7 +629,7 @@
     <div class="sheet-mask" id="mask" onclick="closeSheet()"></div>
     <div class="sheet" id="sheet">
       <div class="grab"></div>
-      <h3><span class="bdg" id="sheetBadge">🚽</span><span id="sheetTitle">拉屎</span></h3>
+      <h3><span class="bdg" id="sheetBadge"></span><span id="sheetTitle">拉屎</span></h3>
 
       <div class="field">
         <label>记录事件</label>
@@ -667,7 +668,7 @@
       <div class="field">
         <label>图片</label>
         <div class="img-prev" id="imgPrev"></div>
-        <button type="button" class="add-img-btn" onclick="document.getElementById('recImgInput').click()">📷 添加图片</button>
+        <button type="button" class="add-img-btn" onclick="document.getElementById('recImgInput').click()"><span data-ico="camera" class="si"></span> 添加图片</button>
         <input type="file" accept="image/*" id="recImgInput" multiple hidden />
       </div>
 
@@ -684,7 +685,7 @@
       <h3>选择头像</h3>
       <div class="avatar-grid" id="avatarGrid"></div>
       <label class="upload-label">
-        📷 上传自定义图片
+        <span data-ico="camera" class="si"></span> 上传自定义图片
         <input type="file" accept="image/*" id="avatarUpload" hidden />
       </label>
     </div>
@@ -720,12 +721,12 @@
       <p class="modal-hint">复制后粘到微信或备忘录保存，换手机 / 换网址时粘回来导入。</p>
 
       <div class="exp-block">
-        <button class="save" onclick="copyBackup(false)">📋 复制记录备份</button>
+        <button class="save" onclick="copyBackup(false)"><span data-ico="copy" class="si"></span> 复制记录备份</button>
         <div class="exp-size" id="expSize1"></div>
       </div>
 
       <div class="exp-block">
-        <button class="save ghost" onclick="copyBackup(true)">📋 复制含照片备份</button>
+        <button class="save ghost" onclick="copyBackup(true)"><span data-ico="copy" class="si"></span> 复制含照片备份</button>
         <div class="exp-size" id="expSize2"></div>
       </div>
 
@@ -752,13 +753,112 @@
     <div class="toast" id="toast">已记录 ✓</div>
 
     <div class="img-lightbox" id="imgLightbox" onclick="this.classList.remove('open')">
-      <span class="lb-tip">📷 直接截图保存<br><span style="font-size:12px;opacity:.7">截好后点右上角 × 关闭</span></span>
+      <span class="lb-tip"><span data-ico="camera" class="si"></span> 直接截图保存<br><span style="font-size:12px;opacity:.7">截好后点右上角 × 关闭</span></span>
       <span class="lb-close" onclick="document.getElementById('imgLightbox').classList.remove('open')">×</span>
       <img id="imgLightboxImg" src="" alt="" onclick="event.stopPropagation()" />
     </div>
   </div>
 
 <script>
+  /* ========== 线性图标库（数据仍存 emoji，仅渲染时转换，兼容历史数据） ========== */
+  const LICON={
+    dot:'<circle cx="12" cy="12" r="6"/>',
+    toilet:'<rect x="7" y="3" width="8" height="6" rx="1.5"/><path d="M5 9h12v2a5 5 0 0 1-10 0z"/><path d="M8 16v4m6-4v4"/>',
+    bottle:'<path d="M9 3h6v3H9z"/><rect x="7" y="6" width="10" height="14" rx="2"/><path d="M9.5 11h5"/>',
+    run:'<circle cx="14" cy="4" r="2"/><path d="M13 8l-3 3 2 3-2 6m2-6l3 2 3-1M8 11l-3 2"/>',
+    flower:'<circle cx="12" cy="6" r="2.5"/><circle cx="17" cy="10" r="2.5"/><circle cx="15" cy="16" r="2.5"/><circle cx="9" cy="16" r="2.5"/><circle cx="7" cy="10" r="2.5"/><circle cx="12" cy="11" r="2"/>',
+    tooth:'<path d="M8 3c-2 0-3 1.5-3 3.5 0 4 1.5 5 2 9 .3 2.5 1 5 2.5 5s1.5-3 2.5-5c.5-4 2-5 2-9 0-2-1-3.5-3-3.5-1 0-1.5.5-2.5.5S9 3 8 3z"/>',
+    brain:'<path d="M12 5a3 3 0 0 0-5.5-1.5A3 3 0 0 0 4 9a3 3 0 0 0 .5 5.5A3 3 0 0 0 9 18a3 3 0 0 0 3 2z"/><path d="M12 5a3 3 0 0 1 5.5-1.5A3 3 0 0 1 20 9a3 3 0 0 1-.5 5.5A3 3 0 0 1 15 18a3 3 0 0 1-3 2z"/><path d="M12 5v15"/>',
+    bath:'<path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 12V6a3 3 0 0 1 6 0"/><circle cx="17" cy="7" r="1"/>',
+    meal:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M2 12h20M9 8c0-1 1-1 1-2m3 2c0-1 1-1 1-2"/>',
+    pill:'<path d="M8.5 5.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="M8.5 5.5l7 7"/>',
+    drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+    sleep:'<path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/><path d="M17 4h4l-4 4h4"/>',
+    sneeze:'<path d="M3 9h8l-2 4H5z"/><path d="M16 4v7m-3-3.5h6"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+    yoga:'<circle cx="12" cy="5" r="2"/><path d="M12 8v5m0 0l-5 5m5-5l5 5M5 19h14"/>',
+    leaf:'<path d="M20 4C10 4 4 9 4 16c0 2 1 4 1 4s8 1 12-5c2-3 3-7 3-11z"/><path d="M4 20c3-5 7-8 12-11"/>',
+    cat:'<path d="M5 9l1-5 4 3a8 8 0 0 1 4 0l4-3 1 5"/><path d="M4 12a8 8 0 0 0 16 0 8 8 0 0 0-16 0z"/><circle cx="9" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r=".9" fill="currentColor" stroke="none"/>',
+    coffee:'<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h2a2 2 0 0 1 0 4h-2M8 3v2m4-2v2"/>',
+    book:'<path d="M4 5h7v15H4zM13 5h7v15h-7z"/>',
+    game:'<path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.5 1.7L14 14h-4l-1.5.7A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3m-1.5-1.5h3"/><circle cx="16" cy="12" r=".9" fill="currentColor" stroke="none"/>',
+    bulb:'<path d="M9 18h6m-5 3h4"/><path d="M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/>',
+    sprout:'<path d="M12 21v-8"/><path d="M12 13C7 13 5 10 5 6c4 0 7 2 7 7z"/><path d="M12 15c5 0 7-3 7-7-4 0-7 2-7 7z"/>',
+    star:'<path d="M12 3l2.7 5.6 6 .9-4.3 4.2 1 6-5.4-2.9-5.4 2.9 1-6L3.3 9.5l6-.9z"/>',
+    apple:'<path d="M12 8c-3-2-8 0-8 5 0 4 3 8 6 8 1 0 1.5-.5 2-.5s1 .5 2 .5c3 0 6-4 6-8 0-5-5-7-8-5z"/><path d="M12 8c0-2 1-4 3-5"/>',
+    salad:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M7 12c-1-3 1-5 3-5m4 0c2 0 4 2 3 5M3 21h18"/>',
+    nail:'<path d="M9 20c-3-2-4-5-4-8a7 7 0 0 1 14 0c0 3-1 6-4 8z"/><path d="M9 12c1-1 2-1 3 0"/>',
+    walk:'<circle cx="13" cy="4" r="2"/><path d="M12 8l-2 5 3 2 1 6m-4-8l-3 4m6-6l3 2 2-1"/>',
+    broom:'<path d="M14 3l7 7"/><path d="M13 10l-8 8 5 2 8-8z"/>',
+    bed:'<path d="M3 18v-7h18v7"/><path d="M3 15h18"/><circle cx="8" cy="8" r="2"/><path d="M3 21v-3m18 3v-3"/>',
+    tea:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 4v2m4-2v2"/>',
+    palette:'<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s1-2 2-2h2a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="8" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1" fill="currentColor" stroke="none"/>',
+    briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+    rainbow:'<path d="M3 19a9 9 0 0 1 18 0M6.5 19a5.5 5.5 0 0 1 11 0M10 19a2 2 0 0 1 4 0"/>',
+    note:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7m-7 4h5"/>',
+    edit:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+    /* UI */
+    home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>',
+    chart:'<path d="M4 20V11m5 9V5m5 15v-7m5 7V8"/>',
+    sparkle:'<path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>',
+    moon:'<path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/>',
+    list:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6m-6 4h6m-6 4h4"/>',
+    folder:'<path d="M3 7h7l2 2h9v10H3z"/><path d="M3 7V5h7l2 2"/>',
+    upload:'<path d="M12 17V5m-5 5l5-5 5 5M4 20h16"/>',
+    download:'<path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/>',
+    trash:'<path d="M4 7h16M9 7V4h6v3m-8 0l1 14h8l1-14"/><path d="M10 11v6m4-6v6"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.5"/>',
+    pencil:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+    camera:'<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1-3h6l1 3"/>',
+    copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+    check:'<path d="M4 12l5 5L20 6"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>',
+    heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+    warn:'<path d="M12 3L2 20h20z"/><path d="M12 9v5m0 3v.5"/>',
+    back:'<path d="M15 5l-7 7 7 7"/>',
+    /* 心情脸 */
+    m_calm:'<path d="M8 10q1.5 1.6 3 0m2 0q1.5 1.6 3 0"/><path d="M9 14.5q3 3 6 0"/>',
+    m_smile:'<circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M9 14q3 3 6 0"/>',
+    m_happy:'<path d="M8 10q1.5-1.6 3 0m2 0q1.5-1.6 3 0"/><path d="M8.5 14q3.5 4 7 0z" fill="currentColor"/>',
+    m_love:'<path d="M9 11c-1.6-1.8-2.6-.2-1 1l1 1 1-1c1.6-1.2.6-2.8-1-1z" fill="currentColor" stroke="none"/><path d="M15 11c-1.6-1.8-2.6-.2-1 1l1 1 1-1c1.6-1.2.6-2.8-1-1z" fill="currentColor" stroke="none"/><path d="M9.5 15q2.5 2 5 0"/>',
+    m_sleepy:'<path d="M8 10h3m2 0h3"/><path d="M10 15q2 1 4 0"/>',
+    m_struggle:'<path d="M8 9l2 1.5M16 9l-2 1.5"/><path d="M9 15.5q3-2 6 0"/>',
+    m_sad:'<path d="M8 10h2m4 0h2"/><path d="M9 16q3-3 6 0"/><path d="M8 12v2.5l1 1 1-1V12z" fill="currentColor" stroke="none"/>',
+    m_anxious:'<path d="M8 10h2m4 0h2"/><path d="M9 15q1.5-2 3 0t3 0"/>',
+    m_angry:'<path d="M8 9l2 2m6-2l-2 2"/><path d="M9 15.5q3-2 6 0"/>',
+    m_tired:'<path d="M8 10l2 1.5M16 10l-2 1.5"/><path d="M9 15.5q3-3 6 0"/>',
+    m_sick:'<path d="M8 10h2m4 0h2"/><path d="M9 15q3 2 6 0"/><path d="M17 8v4a1.5 1.5 0 0 1-3 0V8z"/>',
+    m_strong:'<path d="M6 12a3 3 0 0 1 3-3h1a3 3 0 0 1 6 0h1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><path d="M9 9v6m6-6v6"/>',
+    m_surprised:'<circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="2"/>',
+    m_meh:'<path d="M8 10h3m2 0h3"/><path d="M9 15h6"/>',
+    /* 头像补充 */
+    sunflower:'<circle cx="12" cy="12" r="4"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+    butterfly:'<path d="M12 12c-3-5-8-5-8-1s5 4 8 1zm0 0c3-5 8-5 8-1s-5 4-8 1z"/><path d="M12 11v6M11 9L9 7m4 2l2-2"/>',
+    rabbit:'<path d="M9 9c-1-4 0-6 2-6s2 3 1 6M15 9c1-4 0-6-2-6"/><circle cx="12" cy="14" r="5"/><circle cx="10" cy="13" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r=".8" fill="currentColor" stroke="none"/>',
+    fox:'<path d="M5 6l3 3M19 6l-3 3"/><path d="M4 5l4 2 4-2 4 2 4-2-1 9-7 6-7-6z"/><circle cx="10" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="12" r=".8" fill="currentColor" stroke="none"/>',
+    panda:'<circle cx="8" cy="10" r="2.5"/><circle cx="16" cy="10" r="2.5"/><circle cx="12" cy="14" r="5"/><circle cx="10" cy="13" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r=".8" fill="currentColor" stroke="none"/>',
+    koala:'<circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><circle cx="12" cy="13" r="5"/><circle cx="10" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="12" r=".8" fill="currentColor" stroke="none"/>',
+    hamster:'<circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="12" cy="14" r="6"/><circle cx="10" cy="13" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r=".8" fill="currentColor" stroke="none"/>',
+    chick:'<circle cx="12" cy="14" r="6"/><path d="M12 8V6M9 6l1 2m5-2l-1 2"/><circle cx="10" cy="13" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r=".8" fill="currentColor" stroke="none"/><path d="M12 16l2 1-2 1"/>',
+    penguin:'<path d="M12 3a7 7 0 0 0-7 7v5a7 7 0 0 0 14 0v-5a7 7 0 0 0-7-7z"/><path d="M12 10v11"/><circle cx="10" cy="10" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="10" r=".8" fill="currentColor" stroke="none"/>',
+    hedgehog:'<path d="M5 18a7 7 0 0 1 14 0z"/><path d="M8 11l-1-3m4 2l-1-3m4 3l-1-3m4 4l-1-3"/><circle cx="17" cy="15" r=".8" fill="currentColor" stroke="none"/>',
+    turtle:'<ellipse cx="12" cy="13" rx="7" ry="5"/><path d="M12 8v10M6 13h12M8 18l-2 2m10-2l2 2"/><circle cx="20" cy="12" r="1.5"/><circle cx="20" cy="12" r=".4" fill="currentColor" stroke="none"/>',
+    dolphin:'<path d="M4 8c6 0 10 2 12 6 1 2 3 3 4 3-1 2-4 3-6 1-3-3-6-4-10-4z"/><path d="M6 8L4 4l4 3"/><circle cx="17" cy="11" r=".7" fill="currentColor" stroke="none"/>',
+    bee:'<ellipse cx="12" cy="13" rx="5" ry="6"/><path d="M9 8l-2-3m8 3l2-3M7 13h10M12 7v12"/><circle cx="10" cy="11" r=".7" fill="currentColor" stroke="none"/><circle cx="14" cy="11" r=".7" fill="currentColor" stroke="none"/>',
+    avocado:'<path d="M12 3c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z"/><circle cx="12" cy="15" r="3.5"/>',
+    berry:'<circle cx="9" cy="14" r="4.5"/><circle cx="15.5" cy="14" r="4.5"/><path d="M12 9V5m0 0l-3-2m3 2l3-2"/>',
+  };
+  /* emoji → 图标名（历史数据兼容） */
+  const EMOJI_ICON={'🚽':'toilet','🧴':'bottle','🛁':'bath','🌸':'flower','🦷':'tooth','🧠':'brain','🍚':'meal','💊':'pill','🏃':'run','💧':'drop','😴':'sleep','🤧':'sneeze','🌞':'sun','🧘':'yoga','🍃':'leaf','🐱':'cat','☕':'coffee','📚':'book','🎮':'game','💡':'bulb','🌿':'leaf','⭐':'star','🍎':'apple','🥗':'salad','💅':'nail','🚶':'walk','🧹':'broom','🛌':'bed','🍵':'tea','🎨':'palette','💼':'briefcase','🌈':'rainbow','📝':'note','✏️':'edit','🌻':'sunflower','🌙':'moon','💚':'heart','🦋':'butterfly','🐰':'rabbit','🦊':'fox','🐼':'panda','🐨':'koala','🐹':'hamster','🐔':'chick','🐧':'penguin','🦔':'hedgehog','🐢':'turtle','🐬':'dolphin','🐝':'bee','🥑':'avocado','🫐':'berry','😌':'m_calm','🙂':'m_smile','😊':'m_happy','🥰':'m_love','😣':'m_struggle','😢':'m_sad','😰':'m_anxious','😡':'m_angry','😩':'m_tired','🤒':'m_sick','💪':'m_strong','🌟':'star','😮':'m_surprised','😑':'m_meh'};
+  function ico(v,size){
+    const k=EMOJI_ICON[v]||v;
+    const p=LICON[k]||LICON.dot;
+    const s=size||20;
+    return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex:0 0 auto">'+p+'</svg>';
+  }
+  function moodFace(v,size){return ico(v,size||22);}
+
   /* ========== 常量 ========== */
   const STORE='healthlog_v2';
   const STORE_PROFILE='healthlog_profile';
@@ -840,7 +940,7 @@
     if(t==='dark')document.documentElement.setAttribute('data-theme','dark');
     else document.documentElement.removeAttribute('data-theme');
     const sw=document.getElementById('themeSwitch');if(sw)sw.classList.toggle('on',t==='dark');
-    const hb=document.getElementById('homeThemeBtn');if(hb)hb.textContent=t==='dark'?'🌙':'☀️';
+    const hb=document.getElementById('homeThemeBtn');if(hb)hb.innerHTML=ico(t==='dark'?'moon':'sun',21);
   }
   function toggleTheme(){
     const cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
@@ -885,7 +985,7 @@
   }
   function setAvatarEl(el,avatar){
     if(avatar&&avatar.startsWith('data:')){el.innerHTML=`<img src="${avatar}">`;}
-    else{el.textContent=avatar;}
+    else{el.innerHTML=ico(avatar,34);}
   }
   function showToast(msg){
     const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
@@ -952,7 +1052,7 @@
     EVENTS.forEach(e=>{
       const c=todayCount(e.key);
       const d=document.createElement('div');d.className='ecard';d.onclick=()=>openSheet(e.key);
-      d.innerHTML=`<div class="top"><div class="badge" style="background:${e.hex}22;color:${e.hex}">${e.icon}</div><div class="plus">+</div></div>
+      d.innerHTML=`<div class="top"><div class="badge" style="background:${e.hex}22;color:${e.hex}">${ico(e.icon,20)}</div><div class="plus">+</div></div>
         <div><div class="name">${e.name}</div><div class="count">今天 <b>${c}</b> 次</div></div>`;
       grid.appendChild(d);
     });
@@ -962,15 +1062,15 @@
   function renderFeed(){
     feed.innerHTML='';
     const list=state.records.filter(r=>isToday(r.ts)).sort((a,b)=>b.ts-a.ts);
-    if(list.length===0){feed.innerHTML='<div class="empty">今天还没有记录，点上面的卡片记一笔吧 ✏️</div>';return;}
+    if(list.length===0){feed.innerHTML='<div class="empty">今天还没有记录，点上面的卡片记一笔吧</div>';return;}
     list.forEach(r=>{
       const e=ev(r.eventKey);if(!e)return;
       const d=document.createElement('div');d.className='feed-item';
       d.onclick=()=>openSheet(null,r);
-      d.innerHTML=`<div class="dot" style="background:${e.hex}22;color:${e.hex}">${e.icon}</div>
-        <div class="meta"><div class="t">${e.name}</div><div class="d">${r.timeLabel} · ${feelText(r)} ${r.mood||''}</div></div>
+      d.innerHTML=`<div class="dot" style="background:${e.hex}22;color:${e.hex}">${ico(e.icon,20)}</div>
+        <div class="meta"><div class="t">${e.name}</div><div class="d">${r.timeLabel} · ${feelText(r)} ${r.mood?moodFace(r.mood,14):''}</div></div>
         ${feedImgsHtml(r)}
-        <span class="tag">${feelText(r)}</span><span class="edit-icon">✏️</span>`;
+        <span class="tag">${feelText(r)}</span><span class="edit-icon">${ico('edit',13)}</span>`;
       feed.appendChild(d);
     });
   }
@@ -983,9 +1083,9 @@
       const tc=totalCount(e.key);
       const d=document.createElement('div');d.className='feed-item manage-row';
       d.onclick=()=>goToDetail(e.key);
-      d.innerHTML=`<div class="dot" style="background:${e.hex}22;color:${e.hex}">${e.icon}</div>
+      d.innerHTML=`<div class="dot" style="background:${e.hex}22;color:${e.hex}">${ico(e.icon,20)}</div>
         <div class="meta"><div class="t">${e.name}</div><div class="d">本月 ${c} 次 · 累计 ${tc} 次</div></div>
-        <span class="edit-pen" onclick="event.stopPropagation();openEditEvent('${e.key}')">✏️</span>
+        <span class="edit-pen" onclick="event.stopPropagation();openEditEvent('${e.key}')">${ico('edit',15)}</span>
         <span class="chev">›</span>`;
       ml.appendChild(d);
     });
@@ -994,9 +1094,9 @@
   /* ========== 渲染：个人主页 ========== */
   function renderProfile(){
     setAvatarEl(document.getElementById('avatarBig'),profile.avatar);
-    document.getElementById('profileName').innerHTML=`${profile.name} <span class="edit-hint">✏️</span>`;
+    document.getElementById('profileName').innerHTML=`${profile.name} <span class="edit-hint">${ico('edit',14)}</span>`;
     document.getElementById('profileSub').textContent=`记录生活 · 第 ${Math.max(1,streak())} 天`;
-    document.getElementById('meGreeting').textContent=`你好，${profile.name} 👋`;
+    document.getElementById('meGreeting').textContent=`你好，${profile.name}`;
     document.getElementById('meTotal').textContent=state.records.length;
     document.getElementById('meStreak').textContent=streak();
     document.getElementById('meMonth').textContent=state.records.filter(isThisMonth).length;
@@ -1007,7 +1107,7 @@
     const c=document.getElementById('meAllFeed');c.innerHTML='';
     const cnt=state.records.length;
     ['meAllCount','meAllCount2','meAllCount3'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=cnt;});
-    if(cnt===0){c.innerHTML='<div class="empty">还没有记录，去首页记一笔吧 ✏️</div>';return;}
+    if(cnt===0){c.innerHTML='<div class="empty">还没有记录，去首页记一笔吧</div>';return;}
     const sorted=[...state.records].sort((a,b)=>b.ts-a.ts);
     const wd=['周日','周一','周二','周三','周四','周五','周六'];
     let curDay=null;
@@ -1022,10 +1122,10 @@
       }
       const item=document.createElement('div');item.className='feed-item';
       item.onclick=()=>openSheet(null,r);
-      item.innerHTML=`<div class="dot" style="background:${e.hex}22;color:${e.hex}">${e.icon}</div>
-        <div class="meta"><div class="t">${e.name} · ${r.timeLabel}</div><div class="d">${feelText(r)} ${r.mood||''}</div></div>
+      item.innerHTML=`<div class="dot" style="background:${e.hex}22;color:${e.hex}">${ico(e.icon,20)}</div>
+        <div class="meta"><div class="t">${e.name} · ${r.timeLabel}</div><div class="d">${feelText(r)} ${r.mood?moodFace(r.mood,14):''}</div></div>
         ${feedImgsHtml(r)}
-        <span class="edit-icon">✏️</span>`;
+        <span class="edit-icon">${ico('edit',13)}</span>`;
       c.appendChild(item);
     });
   }
@@ -1034,10 +1134,10 @@
   function renderSummaryHead(){
     const n=state.records.length;
     let title;
-    if(n===0) title='开始记录你的生活吧 ✨';
-    else if(n<10) title='慢慢来，每一条都算数 ✨';
-    else if(n<30) title='这个月，你在好好照顾自己 ✨';
-    else title='这个月，你很照顾自己 ✨';
+    if(n===0) title='开始记录你的生活吧';
+    else if(n<10) title='慢慢来，每一条都算数';
+    else if(n<30) title='这个月，你在好好照顾自己';
+    else title='这个月，你很照顾自己';
     document.getElementById('sumTitle').textContent=title;
     document.getElementById('sumDate').textContent=monthStr()+' · 月度总结';
     document.getElementById('sumSub').textContent=n?`已累积 ${n} 条生活记录`:'记录生活，从今天开始累积';
@@ -1074,32 +1174,32 @@
     const c=document.getElementById('insightList');c.innerHTML='';
     const records=state.records;
     if(records.length===0){
-      c.innerHTML='<div class="insight"><div class="ic">🌱</div><div><div class="ttl">还没有记录</div><div class="txt">记一笔，就能看到这里的变化。</div></div></div>';
+      c.innerHTML='<div class="insight"><div class="ic">'+ico('sprout',22)+'</div><div><div class="ttl">还没有记录</div><div class="txt">记一笔，就能看到这里的变化。</div></div></div>';
       return;
     }
     /* 最常记录事件 */
     const ec={};records.forEach(r=>{ec[r.eventKey]=(ec[r.eventKey]||0)+1;});
     const se=Object.entries(ec).sort((a,b)=>b[1]-a[1]);
     const te=ev(se[0][0]);const tc=se[0][1];
-    c.innerHTML+=`<div class="insight"><div class="ic" style="background:${te.hex}22;color:${te.hex}">${te.icon}</div>
+    c.innerHTML+=`<div class="insight"><div class="ic" style="background:${te.hex}22;color:${te.hex}">${ico(te.icon,20)}</div>
       <div><div class="ttl">最常记录：${te.name}</div><div class="txt">你已经记录了 ${tc} 次${te.name}，是生活中出现最多的场景。</div></div></div>`;
     /* 连续天数 */
     const s=streak();
-    c.innerHTML+=`<div class="insight"><div class="ic">📅</div>
+    c.innerHTML+=`<div class="insight"><div class="ic">${ico('calendar',22)}</div>
       <div><div class="ttl">已记录 ${s} 天</div><div class="txt">从第一次记录到现在，这是你留下记录的天数。</div></div></div>`;
     /* 心情分布 */
     const mc={};records.forEach(r=>{if(r.mood)mc[r.mood]=(mc[r.mood]||0)+1;});
     const sm=Object.entries(mc).sort((a,b)=>b[1]-a[1]);
     if(sm.length>0){
       const tm=sm[0][0];const tp=Math.round(sm[0][1]/records.length*100);
-      c.innerHTML+=`<div class="insight"><div class="ic">${tm}</div>
-        <div><div class="ttl">心情最多是「${tm}」</div><div class="txt">在 ${records.length} 条记录中，${tp}% 的时候你选择了${tm}。</div></div></div>`;
+      c.innerHTML+=`<div class="insight"><div class="ic">${moodFace(tm,22)}</div>
+        <div><div class="ttl">心情最多：${tp}%</div><div class="txt">在 ${records.length} 条记录中，最常出现的心情。</div></div></div>`;
     }
     /* 最近一次记录 */
     const last=records.reduce((a,b)=>a.ts>b.ts?a:b);
     const lt=`最近一次记录在 ${daysAgoStr(last.ts)} ${last.timeLabel}`;
     const dd=Math.floor((Date.now()-last.ts)/86400000);
-    c.innerHTML+=`<div class="insight"><div class="ic">📝</div>
+    c.innerHTML+=`<div class="insight"><div class="ic">${ico('note',22)}</div>
       <div><div class="ttl">${lt}</div><div class="txt">${dd>3?'距离上次记录已经 '+dd+' 天，记录都好好保存在这里。':'记录都安全地保存在本地。'}</div></div></div>`;
     /* 经期规律洞察 */
     const pi=getPeriodCycleInfo();
@@ -1117,7 +1217,7 @@
       }else{
         pTxt=`这是你第一次记录经期，当前第 ${pi.cycleDay} 天。多记几次就能看到周期规律了。`;
       }
-      c.innerHTML+=`<div class="insight"><div class="ic" style="background:#FDF0F4;color:#C2436A">🌸</div>
+      c.innerHTML+=`<div class="insight"><div class="ic" style="background:#FDF0F4;color:#C2436A">${ico('flower',22)}</div>
         <div><div class="ttl">经期追踪</div><div class="txt">${pTxt}</div></div></div>`;
     }
   }
@@ -1127,7 +1227,7 @@
     const c=document.getElementById('suggestionList');c.innerHTML='';
     const records=state.records;
     if(records.length===0){
-      c.innerHTML='<div class="insight"><div class="ic">💡</div><div><div class="ttl">从今天开始</div><div class="txt">点首页的事件卡片记第一笔。</div></div></div>';
+      c.innerHTML='<div class="insight"><div class="ic">'+ico('bulb',22)+'</div><div><div class="ttl">从今天开始</div><div class="txt">点首页的事件卡片记第一笔。</div></div></div>';
       return;
     }
     /* 找最少记录的事件 */
@@ -1135,7 +1235,7 @@
     const le=Object.entries(ec).sort((a,b)=>a[1]-b[1])[0];
     const e=ev(le[0]);
     if(le[1]===0){
-      c.innerHTML=`<div class="insight"><div class="ic" style="background:${e.hex}22;color:${e.hex}">${e.icon}</div>
+      c.innerHTML=`<div class="insight"><div class="ic" style="background:${e.hex}22;color:${e.hex}">${ico(e.icon,20)}</div>
         <div><div class="ttl">记录最少：${e.name}</div><div class="txt">你目前还没有记录过${e.name}。</div></div></div>`;
     }
   }
@@ -1243,7 +1343,7 @@
       if(dayRecords.length>0){
         const mc={};dayRecords.forEach(r=>{if(r.mood)mc[r.mood]=(mc[r.mood]||0)+1;});
         const topMood=Object.entries(mc).sort((a,b)=>b[1]-a[1])[0];
-        if(topMood)moodHtml=`<div class="cd-mood">${topMood[0]}</div>`;
+        if(topMood)moodHtml=`<div class="cd-mood">${moodFace(topMood[0],15)}</div>`;
         const intensity=Math.min(dayRecords.length*0.15,0.5);
         cell.style.background=`rgba(19,166,110,${intensity})`;
       }
@@ -1268,8 +1368,8 @@
       dayRecords.sort((a,b)=>a.ts-b.ts).forEach(r=>{
         const e=ev(r.eventKey);if(!e)return;
         html+=`<div class="feed-item" style="margin-bottom:8px" onclick="openSheet(null, state.records.find(x=>x.id==='${r.id}'))">
-          <div class="dot" style="background:${e.hex}22;color:${e.hex}">${e.icon}</div>
-          <div class="meta"><div class="t">${e.name}</div><div class="d">${r.timeLabel} · ${feelText(r)} ${r.mood||''}</div></div>
+          <div class="dot" style="background:${e.hex}22;color:${e.hex}">${ico(e.icon,20)}</div>
+          <div class="meta"><div class="t">${e.name}</div><div class="d">${r.timeLabel} · ${feelText(r)} ${r.mood?moodFace(r.mood,14):''}</div></div>
         </div>`;
       });
     }
@@ -1319,17 +1419,17 @@
   function isRecYesterday(ts){const d=new Date(ts),y=new Date();y.setDate(y.getDate()-1);return d.getFullYear()===y.getFullYear()&&d.getMonth()===y.getMonth()&&d.getDate()===y.getDate();}
   function renderRecentFeed(){
     const c=document.getElementById('meRecentFeed');if(!c)return;c.innerHTML='';
-    if(state.records.length===0){c.innerHTML='<div class="empty">还没有记录，去首页记一笔吧 ✏️</div>';return;}
+    if(state.records.length===0){c.innerHTML='<div class="empty">还没有记录，去首页记一笔吧</div>';return;}
     const sorted=[...state.records].sort((a,b)=>b.ts-a.ts).slice(0,5);
     sorted.forEach(r=>{
       const e=ev(r.eventKey);if(!e)return;const d=new Date(r.ts);
       const dayLabel=isRecToday(r.ts)?'今天':(isRecYesterday(r.ts)?'昨天':`${d.getMonth()+1}/${d.getDate()}`);
       const item=document.createElement('div');item.className='feed-item';
       item.onclick=()=>openSheet(null,r);
-      item.innerHTML=`<div class="dot" style="background:${e.hex}22;color:${e.hex}">${e.icon}</div>
-        <div class="meta"><div class="t">${e.name} · ${r.timeLabel}</div><div class="d">${feelText(r)} ${r.mood||''}</div></div>
+      item.innerHTML=`<div class="dot" style="background:${e.hex}22;color:${e.hex}">${ico(e.icon,20)}</div>
+        <div class="meta"><div class="t">${e.name} · ${r.timeLabel}</div><div class="d">${feelText(r)} ${r.mood?moodFace(r.mood,14):''}</div></div>
         ${feedImgsHtml(r)}
-        <span class="rday">${dayLabel}</span><span class="edit-icon">✏️</span>`;
+        <span class="rday">${dayLabel}</span><span class="edit-icon">${ico('edit',13)}</span>`;
       c.appendChild(item);
     });
   }
@@ -1339,7 +1439,7 @@
     /* hero */
     const hero=document.getElementById('detailHero');
     hero.style.background=`linear-gradient(135deg,${e.hex},${e.hex}cc)`;
-    document.getElementById('detailIcon').textContent=e.icon;
+    document.getElementById('detailIcon').innerHTML=ico(e.icon,30);
     document.getElementById('detailName').textContent=e.name;
     const tc=totalCount(e.key);
     const mc=monthCount(e.key);
@@ -1432,10 +1532,10 @@
         d.onclick=()=>openSheet(null,r);
         const rDate=new Date(r.ts);
         const dateStr=`${rDate.getMonth()+1}月${rDate.getDate()}日 ${r.timeLabel}`;
-        d.innerHTML=`<div class="dot" style="background:${e.hex}22;color:${e.hex}">${e.icon}</div>
-          <div class="meta"><div class="t">${dateStr}</div><div class="d">${feelText(r)} ${r.mood||''}${r.note?' · '+r.note:''}</div></div>
+        d.innerHTML=`<div class="dot" style="background:${e.hex}22;color:${e.hex}">${ico(e.icon,20)}</div>
+          <div class="meta"><div class="t">${dateStr}</div><div class="d">${feelText(r)} ${r.mood?moodFace(r.mood,14):''}${r.note?' · '+r.note:''}</div></div>
           ${feedImgsHtml(r)}
-          <span class="edit-icon">✏️</span>`;
+          <span class="edit-icon">${ico('edit',13)}</span>`;
         df.appendChild(d);
       });
     }
@@ -1469,7 +1569,11 @@
   }
 
   /* ========== 全量渲染 ========== */
+  function fillStaticIcons(){
+    document.querySelectorAll('[data-ico]').forEach(el=>{if(!el.dataset.filled){el.innerHTML=ico(el.dataset.ico,21);el.dataset.filled='1';}});
+  }
   function renderAll(){
+    fillStaticIcons();
     renderTodayHead();
     renderGrid();renderFeed();renderManage();renderProfile();renderAllFeed();renderRecentFeed();
     renderSummaryHead();renderMonthBreakdown();renderInsights();renderSuggestions();
@@ -1512,12 +1616,12 @@
   const feelChips=document.getElementById('feelChips'),note=document.getElementById('note');
   const saveBtn=document.getElementById('saveBtn'),deleteBtn=document.getElementById('deleteBtn');
 
-  function setBadge(e){sheetBadge.textContent=e.icon;sheetBadge.style.background=e.hex+'22';sheetBadge.style.color=e.hex;}
+  function setBadge(e){sheetBadge.innerHTML=ico(e.icon,21);sheetBadge.style.background=e.hex+'22';sheetBadge.style.color=e.hex;}
 
   function renderEvtPicker(){
     const p=document.getElementById('evtPicker');p.innerHTML='';
     EVENTS.forEach(e=>{const s=document.createElement('span');s.className='evt-pick'+(curKey===e.key?' on':'');
-      s.innerHTML=`${e.icon} ${e.name}`;
+      s.innerHTML=`${ico(e.icon,17)} ${e.name}`;
       s.onclick=()=>{curKey=e.key;renderEvtPicker();if(!editingId){sheetTitle.textContent=e.name;setBadge(e);}renderPeriodInfoInSheet();};p.appendChild(s);});
     const add=document.createElement('span');add.className='evt-pick';add.textContent='＋ 新建';add.style.background='var(--accent-soft)';add.style.color='var(--accent-deep)';add.style.fontWeight='700';add.onclick=openAddEvent;p.appendChild(add);
   }
@@ -1562,7 +1666,7 @@
   let editingEventKey=null,newEvtIcon='📝',newEvtColor='#5FB98C';
   function renderAePicks(){
     const ig=document.getElementById('aeIcons');ig.innerHTML='';
-    EVENT_ICON_OPTIONS.forEach(ic=>{const s=document.createElement('span');s.className='emoji-opt'+(ic===newEvtIcon?' on':'');s.textContent=ic;s.onclick=()=>{newEvtIcon=ic;[...ig.children].forEach(c=>c.classList.remove('on'));s.classList.add('on');};ig.appendChild(s);});
+    EVENT_ICON_OPTIONS.forEach(ic=>{const s=document.createElement('span');s.className='emoji-opt'+(ic===newEvtIcon?' on':'');s.innerHTML=ico(ic,22);s.onclick=()=>{newEvtIcon=ic;[...ig.children].forEach(c=>c.classList.remove('on'));s.classList.add('on');};ig.appendChild(s);});
     const cg=document.getElementById('aeColors');cg.innerHTML='';
     EVENT_COLOR_OPTIONS.forEach(cn=>{const s=document.createElement('span');s.className='color-opt'+(cn===newEvtColor?' on':'');s.style.background=cn;s.dataset.c=cn;s.onclick=()=>{newEvtColor=cn;[...cg.children].forEach(c=>c.classList.remove('on'));s.classList.add('on');};cg.appendChild(s);});
   }
@@ -1625,7 +1729,7 @@
     const ordered=MOODS.map((m,i)=>({m,i,f:freq[m]||0})).sort((a,b)=>b.f-a.f||a.i-b.i);
     let visible=ordered.map(o=>o.m);
     if(!moodExpanded){visible=visible.slice(0,4);if(curMood&&!visible.includes(curMood))visible=[curMood,...visible];}
-    visible.forEach(m=>{const s=document.createElement('span');s.className='mood'+(m===curMood?' on':'');s.textContent=m;
+    visible.forEach(m=>{const s=document.createElement('span');s.className='mood'+(m===curMood?' on':'');s.innerHTML=moodFace(m,26);
       s.onclick=()=>{curMood=m;renderMoods();};wrap.appendChild(s);});
     const tip=document.getElementById('moodFoldTip');
     if(moodExpanded){const less=document.createElement('span');less.className='mood mood-more';less.textContent='收起';less.onclick=(e)=>{e.stopPropagation();moodExpanded=false;renderMoods();};wrap.appendChild(less);tip.textContent='收起 ▴';}
@@ -1753,7 +1857,7 @@
   function openAvatarModal(){
     const g=document.getElementById('avatarGrid');g.innerHTML='';
     AVATAR_OPTIONS.forEach(a=>{
-      const s=document.createElement('div');s.className='avatar-opt'+(profile.avatar===a?' on':'');s.textContent=a;
+      const s=document.createElement('div');s.className='avatar-opt'+(profile.avatar===a?' on':'');s.innerHTML=ico(a,26);
       s.onclick=()=>{profile.avatar=a;saveProfile();renderProfile();setAvatarEl(document.getElementById('avatarBig'),a);
         g.querySelectorAll('.avatar-opt').forEach(x=>x.classList.remove('on'));s.classList.add('on');};
       g.appendChild(s);
@@ -1785,8 +1889,8 @@
   function clearAllData(){
     const el=document.getElementById('clearItem');
     if(!confirmClear){
-      confirmClear=true;el.querySelector('span:first-child').textContent='⚠️ 再点一次确认清空';
-      setTimeout(()=>{confirmClear=false;el.querySelector('span:first-child').textContent='🗑️ 清空所有记录';},3000);
+    confirmClear=true;el.querySelector('span:first-child').innerHTML=ico('warn',18)+' 再点一次确认清空';
+    setTimeout(()=>{confirmClear=false;el.querySelector('span:first-child').innerHTML=ico('trash',18)+' 清空所有记录';},3000);
       return;
     }
     state={records:[],customFeelings:state.customFeelings||[]};saveState();renderAll();showToast('已清空所有记录');
@@ -1870,10 +1974,10 @@
       const ev=eventsMap[r.eventKey]||{name:r.eventKey,icon:'📝',hex:'#888'};
       const feels=Array.isArray(r.feel)?r.feel.join(' '):(r.feel||'');
       const imgs=(r.imgs&&r.imgs.length)?'<div class="imgs">'+r.imgs.map(s=>'<img src="'+s+'">').join('')+'</div>':'';
-      cards+='<div class="rec"><div class="ic" style="background:'+ev.hex+'22;color:'+ev.hex+'">'+ev.icon+'</div><div class="body"><div class="top">'+escapeHtml(ev.name)+' · '+escapeHtml(r.timeLabel||'')+'</div><div class="meta">'+formatTs(r.ts)+(feels?' · '+escapeHtml(feels):'')+(r.mood?' '+r.mood:'')+'</div>'+(r.note?'<div class="note">'+escapeHtml(r.note)+'</div>':'')+imgs+'</div></div>';
+      cards+='<div class="rec"><div class="ic" style="background:'+ev.hex+'22;color:'+ev.hex+'">'+ico(ev.icon,22)+'</div><div class="body"><div class="top">'+escapeHtml(ev.name)+' · '+escapeHtml(r.timeLabel||'')+'</div><div class="meta">'+formatTs(r.ts)+(feels?' · '+escapeHtml(feels):'')+(r.mood?' '+moodFace(r.mood,15):'')+'</div>'+(r.note?'<div class="note">'+escapeHtml(r.note)+'</div>':'')+imgs+'</div></div>';
     });
     const pname=profile&&profile.name?escapeHtml(profile.name):'我';
-    const head='<div class="head"><h1>🌿 健康生活记录</h1><div class="sub">'+pname+' 的备份 · 共 '+recs.length+' 条记录 · 导出于 '+formatTs(Date.now())+(includeImg?'（含图片）':'（不含图片）')+'</div><button class="copybtn" onclick="copyData()">复制全部数据为 JSON（可回导入 App）</button></div>';
+    const head='<div class="head"><h1>健康生活记录</h1><div class="sub">'+pname+' 的备份 · 共 '+recs.length+' 条记录 · 导出于 '+formatTs(Date.now())+(includeImg?'（含图片）':'（不含图片）')+'</div><button class="copybtn" onclick="copyData()">复制全部数据为 JSON（可回导入 App）</button></div>';
     return '<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>健康生活记录备份</title>'
       +'<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7f5;color:#1d2b25;margin:0;padding:20px}.wrap{max-width:640px;margin:0 auto}.head{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}h1{margin:0 0 6px;font-size:22px}.sub{color:#6a7d72;font-size:13px}.rec{display:flex;gap:12px;background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}.ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}.body{flex:1;min-width:0}.top{font-weight:700;font-size:15px}.meta{color:#6a7d72;font-size:13px;margin-top:2px}.note{margin-top:6px;font-size:14px;color:#33453c;white-space:pre-wrap;word-break:break-word}.imgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.imgs img{width:80px;height:80px;border-radius:8px;object-fit:cover}.foot{text-align:center;color:#8aa;font-size:12px;margin:20px 0}.copybtn{display:block;margin:14px auto 0;padding:10px 18px;background:#2a3a31;color:#fff;border:none;border-radius:10px;font-size:14px;cursor:pointer}</style></head><body><div class="wrap">'
       +head+cards
@@ -1973,7 +2077,7 @@
       parts.forEach((p,i)=>{
         const b=document.createElement('button');
         b.className='save ghost chunk-btn';
-        b.textContent=`📋 复制第 ${i+1}/${parts.length} 段`;
+        b.innerHTML=`${ico('copy',15)} 复制第 ${i+1}/${parts.length} 段`;
         b.onclick=()=>copyText(p,`第 ${i+1} 段已复制 ✓`);
         chunkBtns.appendChild(b);
       });
